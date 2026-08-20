@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>wasp</title>
+  <meta charset="UTF‑8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="page-enter">
+  <div class="spotlight"></div>
+
+  <!-- menu gomb -->
+  <div class="menu-btn" id="menuBtn">
+    <img src="https://cdn-icons-png.flaticon.com/512/61/61112.png" alt="Menu">
+  </div>
+
+  <!-- Sidebar Nav -->
+  <div class="sidebar" id="sidebar">
+    <h2></h2>
+    <br><br>
+    <a href="#main" data-view="main" aria-current="page">Main Page</a>
+    <a href="#tabornokshard" data-view="tabornokshard">Tábornok shard</a>
+    <a href="#tabornokxp" data-view="tabornokxp">Tábornok xp</a>
+    <a href="#"></a>
+    <a href="#"></a>
+    <a href="#"></a>
+    <a href="#"></a>
+    <a href="#"></a>
+    <a href="#"></a>
+    <a href="#"></a>
+    <a href="#"></a>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+  <main id="pageContent" class="page-content" aria-live="polite">
+    <section class="page-view active" data-page="main">
+      <h1>Main Page</h1>
+    </section>
+    <section class="page-view shard-page" data-page="tabornokshard" hidden>
+      <h1>Tábornok shard</h1>
+      <img class="shard-image" src="tabornokshard.png" alt="Tábornok shard character shard costs">
+    </section>
+    <section class="page-view xp-page" data-page="tabornokxp" hidden>
+      <h1>Tábornok xp</h1>
+      <p class="xp-intro">Válassz ki egy tábornokot, add meg a jelenlegi XP-t, majd add hozzá az XP-t.</p>
+
+      <div class="xp-layout">
+        <div class="xp-panel">
+          <h2>Tábornok</h2>
+          <div class="general-grid" id="generalGrid" role="radiogroup" aria-label="Choose commander">
+            <button class="general-toggle selected" type="button" data-general="Alyssa" role="radio" aria-checked="true">Alyssa</button>
+            <button class="general-toggle" type="button" data-general="Leo" role="radio" aria-checked="false">Leo</button>
+            <button class="general-toggle" type="button" data-general="Horatio" role="radio" aria-checked="false">Horatio</button>
+            <button class="general-toggle" type="button" data-general="Toril" role="radio" aria-checked="false">Toril</button>
+            <button class="general-toggle" type="button" data-general="Sasaki" role="radio" aria-checked="false">Sasaki</button>
+            <button class="general-toggle" type="button" data-general="Tizi" role="radio" aria-checked="false">Tizi</button>
+            <button class="general-toggle" type="button" data-general="Kaelrith" role="radio" aria-checked="false">Kaelrith</button>
+            <button class="general-toggle" type="button" data-general="Ashira" role="radio" aria-checked="false">Ashira</button>
+            <button class="general-toggle" type="button" data-general="Barin" role="radio" aria-checked="false">Barin</button>
+            <button class="general-toggle" type="button" data-general="Diana" role="radio" aria-checked="false">Diana</button>
+          </div>
+          <label class="field-label" for="currentXp">Jelenlegi XP</label>
+          <input class="xp-input" id="currentXp" type="number" min="0" step="1" value="0" inputmode="numeric">
+        </div>
+
+        <div class="xp-panel">
+          <h2>XP itemek</h2>
+          <div class="item-inputs" id="itemInputs">
+            <label><span>500 XP</span><input type="number" min="0" step="1" value="0" data-xp-value="500" inputmode="numeric"></label>
+            <label><span>1,000 XP</span><input type="number" min="0" step="1" value="0" data-xp-value="1000" inputmode="numeric"></label>
+            <label><span>2,500 XP</span><input type="number" min="0" step="1" value="0" data-xp-value="2500" inputmode="numeric"></label>
+            <label><span>5,000 XP</span><input type="number" min="0" step="1" value="0" data-xp-value="5000" inputmode="numeric"></label>
+            <label><span>10,000 XP</span><input type="number" min="0" step="1" value="0" data-xp-value="10000" inputmode="numeric"></label>
+            <label><span>15,000 XP</span><input type="number" min="0" step="1" value="0" data-xp-value="15000" inputmode="numeric"></label>
+          </div>
+        </div>
+
+        <div class="xp-panel xp-results" aria-live="polite">
+          <h2>Eredmény</h2>
+          <div class="result-row"><span>Jelenlegi szint</span><strong id="currentLevel">1</strong></div>
+          <div class="result-row"><span>XP az itemekből</span><strong id="itemXp">0</strong></div>
+          <div class="result-row"><span>XP fejlesztés után</span><strong id="totalXp">0</strong></div>
+          <div class="result-row result-highlight" id="levelAfterRow"><span>Szint a fejlesztés után</span><strong id="newLevel">1</strong></div>
+          <div class="result-row"><span>Szükséges XP a 100as szint eléréséhez</span><strong id="xpToMax">14,477,500</strong></div>
+          <p class="xp-note" id="xpNote" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
